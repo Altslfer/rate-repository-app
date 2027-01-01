@@ -3,6 +3,7 @@ import {
   View,
   StyleSheet,
   ActivityIndicator,
+  Pressable,
 } from 'react-native';
 import RepositoryItem from './RepositoryItem';
 import useRepositories from '../hooks/useRepositories';
@@ -22,25 +23,27 @@ const ItemSeparator = () => (
   <View style={styles.separator} />
 );
 
-export const RepositoryListContainer = ({ repositories }) => {
+export const RepositoryListContainer = ({
+  repositories,
+  onSelect,
+}) => {
   const nodes = repositories?.edges.map(edge => edge.node) ?? [];
 
   return (
     <FlatList
       data={nodes}
       ItemSeparatorComponent={ItemSeparator}
-      renderItem={({ item }) => <RepositoryItem item={item} />}
+      renderItem={({ item }) => (
+        <Pressable onPress={() => onSelect?.(item.id)}>
+          <RepositoryItem item={item} />
+        </Pressable>
+      )}
       keyExtractor={item => item.id}
-      ListEmptyComponent={
-        <View style={styles.center}>
-          <Text>No repositories found</Text>
-        </View>
-      }
     />
   );
 };
 
-const RepositoryList = () => {
+const RepositoryList = ({ onSelect }) => {
   const { repositories, loading, error } = useRepositories();
 
   if (loading && !repositories) {
@@ -56,7 +59,10 @@ const RepositoryList = () => {
   }
 
   return (
-    <RepositoryListContainer repositories={repositories} />
+    <RepositoryListContainer
+      repositories={repositories}
+      onSelect={onSelect}
+    />
   );
 };
 
