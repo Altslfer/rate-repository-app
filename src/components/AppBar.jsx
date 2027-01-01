@@ -59,15 +59,28 @@ const AppBar = () => {
         <AppBarTab onPress={() => navigate('/')}>
           Repositories
         </AppBarTab>
+
         {!loading && (
           data?.me ? (
-            <AppBarTab onPress={signOut}>
-              Sign out
-            </AppBarTab>
+            <>
+              <AppBarTab onPress={() => navigate('/create-review')}>
+                Create a review
+              </AppBarTab>
+
+              <AppBarTab onPress={signOut}>
+                Sign out
+              </AppBarTab>
+            </>
           ) : (
-            <AppBarTab onPress={() => navigate('/signin')}>
-              Sign in
-            </AppBarTab>
+            <>
+              <AppBarTab onPress={() => navigate('/signin')}>
+                Sign in
+              </AppBarTab>
+
+              <AppBarTab onPress={() => navigate('/signup')}>
+                Sign up
+              </AppBarTab>
+            </>
           )
         )}
       </ScrollView>

@@ -8,6 +8,8 @@ import {
 import AppBar from './AppBar';
 import RepositoryList from './RepositoryList';
 import SignIn from './SignIn';
+import SignUp from './SignUp';
+import CreateReview from './CreateReview';
 import SingleRepository from './SingleRepository';
 import theme from '../theme';
 
@@ -34,6 +36,8 @@ const Main = () => {
           }
         />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/create-review" element={<CreateReview />} />
         <Route
           path="/repository/:id"
           element={<SingleRepository />}
