@@ -55,7 +55,7 @@ const Separator = () => <View style={styles.separator} />;
 
 const SingleRepository = () => {
   const { id } = useParams();
-  const { repository, loading, error } = useRepository(id);
+  const { repository, loading, error, fetchMore } = useRepository(id);
 
   if (loading && !repository) {
     return <ActivityIndicator size="large" />;
@@ -78,6 +78,13 @@ const SingleRepository = () => {
   return (
     <FlatList
       data={reviews}
+      onEndReached={fetchMore}
+      onEndReachedThreshold={0.3}
+      ListFooterComponent={
+        loading && repository.reviews.pageInfo.hasNextPage
+          ? <ActivityIndicator size="small" />
+          : null
+      }
       keyExtractor={item => item.id}
       renderItem={({ item }) => <ReviewItem review={item} />}
       ListHeaderComponent={
