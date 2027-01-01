@@ -67,6 +67,10 @@ const AppBar = () => {
                 Create a review
               </AppBarTab>
 
+              <AppBarTab onPress={() => navigate('/my-reviews')}>
+                My reviews
+              </AppBarTab>
+
               <AppBarTab onPress={signOut}>
                 Sign out
               </AppBarTab>

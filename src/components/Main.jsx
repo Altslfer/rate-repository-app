@@ -1,3 +1,4 @@
+import MyReviews from './MyReviews';
 import { View, StyleSheet } from 'react-native';
 import {
   Route,
@@ -27,6 +28,7 @@ const Main = () => {
     <View style={styles.container}>
       <AppBar />
       <Routes>
+        <Route path="/my-reviews" element={<MyReviews />} />
         <Route
           path="/"
           element={
