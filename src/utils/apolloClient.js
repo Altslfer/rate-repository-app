@@ -1,10 +1,24 @@
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
+import { SetContextLink } from '@apollo/client/link/context';
 
-const createApolloClient = () => {
+const createApolloClient = (authStorage) => {
+  const httpLink = new HttpLink({
+    uri: process.env.EXPO_PUBLIC_APOLLO_URI,
+  });
+
+  const authLink = new SetContextLink(async ({ headers }) => {
+    const accessToken = await authStorage.getAccessToken();
+
+    return {
+      headers: {
+        ...headers,
+        authorization: accessToken ? `Bearer ${accessToken}` : '',
+      },
+    };
+  });
+
   return new ApolloClient({
-    link: new HttpLink({
-      uri: process.env.EXPO_PUBLIC_APOLLO_URI,
-    }),
+    link: authLink.concat(httpLink),
     cache: new InMemoryCache(),
   });
 };

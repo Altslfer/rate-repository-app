@@ -1,9 +1,11 @@
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet, Alert } from 'react-native';
 import { Formik } from 'formik';
+import { useNavigate } from 'react-router-native';
 import * as yup from 'yup';
 import FormikTextInput from './FormikTextInput';
 import Text from './Text';
 import theme from '../theme';
+import useSignIn from '../hooks/useSignIn';
 
 const styles = StyleSheet.create({
   container: {
@@ -34,7 +36,7 @@ export const SignInContainer = ({ onSubmit }) => (
     onSubmit={onSubmit}
     validationSchema={validationSchema}
   >
-    {({ handleSubmit }) => (
+    {({ handleSubmit, isSubmitting }) => (
       <View style={styles.container}>
         <FormikTextInput
           name="username"
@@ -48,13 +50,11 @@ export const SignInContainer = ({ onSubmit }) => (
         <Pressable
           style={styles.button}
           onPress={handleSubmit}
+          disabled={isSubmitting}
+          testID="signInButton"
         >
-          <Text
-            color="white"
-            fontWeight="bold"
-            fontSize="subheading"
-          >
-            Sign in
+          <Text color="white" fontWeight="bold" fontSize="subheading">
+            {isSubmitting ? 'Signing in...' : 'Sign in'}
           </Text>
         </Pressable>
       </View>
@@ -63,9 +63,15 @@ export const SignInContainer = ({ onSubmit }) => (
 );
 
 const SignIn = () => {
-  const onSubmit = (values) => {
-    if (__DEV__) {
-      console.log(values);
+  const [signIn] = useSignIn();
+  const navigate = useNavigate();
+
+  const onSubmit = async (values) => {
+    try {
+      await signIn(values);
+      navigate('/', { replace: true });
+    } catch (error) {
+      Alert.alert('Sign in failed', error.message);
     }
   };
 
