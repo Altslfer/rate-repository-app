@@ -1,18 +1,18 @@
-import Constants from 'expo-constants';
 import { View, StyleSheet } from 'react-native';
+import AppBar from './AppBar';
 import RepositoryList from './RepositoryList';
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: Constants.statusBarHeight,
     flex: 1,
   },
 });
 
-export default function Main() {
-  return (
-    <View style={styles.container}>
-      <RepositoryList />
-    </View>
-  );
-}
+const Main = () => (
+  <View style={styles.container}>
+    <AppBar />
+    <RepositoryList />
+  </View>
+);
+
+export default Main;
