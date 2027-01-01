@@ -27,6 +27,17 @@
     },
     "plugins": [
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "aca89285-2bc9-4927-a54a-d285a5debbd0"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/aca89285-2bc9-4927-a54a-d285a5debbd0"
+    }
   }
 }
